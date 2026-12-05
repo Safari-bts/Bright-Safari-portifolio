@@ -619,12 +619,11 @@ function startTypingAnimation() {
     if (!aiText) return;
     
     const texts = [
-        'AI-Powered Solutions',
-        'Machine Learning',
-        'Neural Networks',
-        'Deep Learning',
-        'Computer Vision',
-        'Natural Language Processing'
+        'AI-Powered Tools',
+        'Full-Stack Web Apps',
+        'M-Pesa Payment Systems',
+        'Apps in English & Swahili',
+        'Live Video Productions'
     ];
     
     let textIndex = 0;
