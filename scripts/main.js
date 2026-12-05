@@ -623,7 +623,7 @@ function startTypingAnimation() {
         'Full-Stack Web Apps',
         'M-Pesa Payment Systems',
         'Apps in English & Swahili',
-        'Live Video Productions'
+        'Live Streaming Setups'
     ];
     
     let textIndex = 0;
