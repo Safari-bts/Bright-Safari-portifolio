@@ -4644,3 +4644,133 @@ html:not([data-theme="dark"]) .tech-photo::after {
         transition: none;
     }
 }
+
+/* ==========================================================================
+   Certifications (replaces Achievements)
+   ========================================================================== */
+.certifications {
+    padding: 3rem 0;
+}
+
+.cert-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+    .cert-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .cert-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.cert-card {
+    position: relative;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.5rem;
+    border-radius: 16px;
+    border: 1px solid transparent;
+    background:
+        linear-gradient(var(--card-bg, #1e293b), var(--card-bg, #1e293b)) padding-box,
+        linear-gradient(135deg, rgba(0, 212, 255, 0.45), rgba(168, 85, 247, 0.45)) border-box;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cert-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -22px rgba(0, 212, 255, 0.55);
+}
+
+.cert-icon {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 1.3rem;
+    color: var(--neon-blue);
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+.cert-body {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.cert-title {
+    font-size: 1.05rem;
+    line-height: 1.35;
+    color: var(--text-color);
+}
+
+.cert-issuer {
+    font-weight: 600;
+    color: var(--neon-blue) !important;
+}
+
+.cert-meta,
+.cert-skills {
+    font-size: 0.88rem;
+    color: var(--text-light) !important;
+}
+
+.cert-id {
+    font: 500 0.78rem/1.4 var(--mono);
+    color: var(--text-light) !important;
+}
+
+.cert-link {
+    margin-top: 0.6rem;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--neon-blue);
+    border: 1px solid rgba(0, 212, 255, 0.4);
+    transition: background 0.2s ease;
+}
+
+.cert-link:hover {
+    background: rgba(0, 212, 255, 0.12);
+}
+
+.cert-link i {
+    font-size: 0.7rem;
+}
+
+html:not([data-theme="dark"]) .cert-card {
+    box-shadow: var(--shadow);
+}
+
+html:not([data-theme="dark"]) .cert-issuer,
+html:not([data-theme="dark"]) .cert-link,
+html:not([data-theme="dark"]) .cert-icon {
+    color: var(--accent-text) !important;
+}
+
+html:not([data-theme="dark"]) .cert-meta,
+html:not([data-theme="dark"]) .cert-skills,
+html:not([data-theme="dark"]) .cert-id {
+    color: var(--body-text-light) !important;
+}
+
+html:not([data-theme="dark"]) .cert-link {
+    border-color: var(--accent-text);
+}
