@@ -4128,11 +4128,7 @@ html:not([data-theme="dark"]) .project-content {
     object-position: center 20%;
 }
 
-@media (max-width: 768px) {
-    .boeing-card .boeing-image {
-        min-height: 460px;
-    }
-}
+
 
 /* ==========================================================================
    Skills: grouped skill chips (mirrors LinkedIn skills)
@@ -4227,4 +4223,135 @@ html:not([data-theme="dark"]) .skills-cert i {
 
 html:not([data-theme="dark"]) .skills-cert span {
     color: var(--body-text-light);
+}
+
+
+/* ==========================================================================
+   Layout polish
+   ========================================================================== */
+
+/* About: text + waist-up portrait at its natural shape (no stretching) */
+.about .boeing-card {
+    height: auto;
+}
+
+.about .boeing-image {
+    flex: none;
+    min-height: 0;
+    aspect-ratio: 820 / 920;
+}
+
+@media (max-width: 767px) {
+    .about .boeing-card {
+        width: 100%;
+        max-width: 420px;
+        margin: 0 auto;
+    }
+}
+
+@media (min-width: 768px) {
+    .about .about-content {
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+        gap: 2.5rem;
+        align-items: start;
+    }
+
+    .about .boeing-card {
+        position: sticky;
+        top: 96px;
+    }
+}
+
+/* Projects: featured card shows the wide screenshot full width, text below */
+.projects .project-card.project-featured {
+    flex-direction: column;
+}
+
+.projects .project-featured .pm-gallery {
+    flex: none;
+    padding: 1.25rem 1.25rem 0;
+    background: none;
+}
+
+.projects .project-featured .pm-main {
+    aspect-ratio: auto;
+}
+
+/* Only reserve height while the "coming soon" placeholder is showing */
+.projects .project-featured .pm-main:has(.pm-placeholder) {
+    min-height: 220px;
+}
+
+.projects .project-featured .pm-main-img {
+    height: auto;
+}
+
+.projects .project-featured .project-body {
+    padding: 1.5rem 1.75rem 1.75rem;
+}
+
+.projects .project-featured .project-badge {
+    align-self: flex-start;
+}
+
+.projects .project-featured .project-description {
+    max-width: 70ch;
+}
+
+.projects .project-body .project-links {
+    margin-top: 1.25rem;
+}
+
+.projects .project-body .project-links:empty {
+    display: none;
+}
+
+/* Experience: text card and photos share the row height evenly
+   (side by side only on wide screens; stacked on tablets and phones) */
+@media (min-width: 1024px) {
+    .experience .media-content {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 2rem;
+        align-items: stretch;
+    }
+
+    .experience .media-gallery {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .experience .gallery-item {
+        height: auto;
+        min-height: 260px;
+    }
+}
+
+/* Tablet: the full navbar doesn't fit, so keep the menu button until 1024px */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .nav-links {
+        display: none !important;
+    }
+
+    .menu-toggle {
+        display: flex !important;
+    }
+
+    .mobile-menu.active {
+        display: flex !important;
+    }
+
+    .experience .media-content {
+        flex-direction: column;
+    }
+
+    .experience .media-gallery {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .experience .gallery-item {
+        height: 300px;
+    }
 }
