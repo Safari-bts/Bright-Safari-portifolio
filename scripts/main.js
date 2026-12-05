@@ -454,7 +454,7 @@ function initGalleryAnimations() {
     });
     
     // Observe gallery sections
-    const gallerySections = document.querySelectorAll('.media-production, .afrikalearns');
+    const gallerySections = document.querySelectorAll('.media-production');
     gallerySections.forEach(section => {
         galleryObserver.observe(section);
     });
