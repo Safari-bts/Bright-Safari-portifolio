@@ -4774,3 +4774,13 @@ html:not([data-theme="dark"]) .cert-id {
 html:not([data-theme="dark"]) .cert-link {
     border-color: var(--accent-text);
 }
+
+/* Hero: three buttons (View Projects, Contact Me, Download CV) */
+@media (min-width: 768px) {
+    .hero-actions { flex-direction: row !important; flex-wrap: wrap; gap: 0.85rem; }
+    .hero-actions .btn { white-space: nowrap; padding-left: 1.4rem; padding-right: 1.4rem; }
+}
+@media (min-width: 1024px) {
+    .hero-actions { gap: 0.65rem; }
+    .hero-actions .btn { font-size: 0.95rem; padding: 0.95rem 1.05rem; }
+}
