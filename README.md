@@ -1,6 +1,6 @@
 # Bright Safari — Portfolio
 
-My personal portfolio website, live at **[brightsafari.space](https://brightsafari.space)**.
+My personal portfolio website, live at **[brightsafari.space](https://brightsafari.space/)**.
 
 I'm a Computer Science & AI student at the University of Cape Town. I build practical software for people in East Africa.
 
@@ -16,13 +16,9 @@ I'm a Computer Science & AI student at the University of Cape Town. I build prac
 
 Plain HTML, CSS and JavaScript (no frameworks), Font Awesome icons and Google Fonts. Light and dark themes, works on mobile and desktop.
 
-## Run it locally
+## View it
 
-```bash
-python3 -m http.server 5173
-```
-
-Then open http://localhost:5173. Or just open `index.html` in a browser.
+Visit **https://brightsafari.space/**. It works on any phone, tablet or computer.
 
 ## Project structure
 
@@ -35,6 +31,7 @@ assets/images/      Photos and screenshots
 
 ## Contact
 
+- Website: [brightsafari.space](https://brightsafari.space/)
 - LinkedIn: [bright-safari](https://www.linkedin.com/in/bright-safari/)
 - GitHub: [Safari-bts](https://github.com/Safari-bts)
 - Email: safaribright93@gmail.com
