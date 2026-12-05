@@ -292,32 +292,8 @@ function initEventListeners() {
 
 // Equalize card heights for better alignment
 function equalizeCardHeights() {
-    // Equalize project cards
-    const projectCards = document.querySelectorAll('.project-card');
-    if (projectCards.length > 0) {
-        let maxHeight = 0;
-        
-        // Reset heights first
-        projectCards.forEach(card => {
-            card.style.height = 'auto';
-        });
-        
-        // Find max height
-        projectCards.forEach(card => {
-            const height = card.offsetHeight;
-            if (height > maxHeight) {
-                maxHeight = height;
-            }
-        });
-        
-        // Apply max height to all cards (only on desktop)
-        if (!isMobile() && maxHeight > 0) {
-            projectCards.forEach(card => {
-                card.style.height = maxHeight + 'px';
-            });
-        }
-    }
-    
+    // Project cards size to their own content (featured card is taller by design)
+
     // Equalize achievement cards
     const achievementCards = document.querySelectorAll('.achievement-card');
     if (achievementCards.length > 0) {
@@ -344,37 +320,7 @@ function equalizeCardHeights() {
         }
     }
     
-    // Equalize gallery items
-    const galleryItems = document.querySelectorAll('.gallery-item');
-    if (galleryItems.length > 0) {
-        let maxHeight = 0;
-        
-        // Reset heights first
-        galleryItems.forEach(item => {
-            item.style.height = 'auto';
-        });
-        
-        // Find max height in each gallery section
-        const galleries = document.querySelectorAll('.media-gallery');
-        galleries.forEach(gallery => {
-            const items = gallery.querySelectorAll('.gallery-item');
-            let galleryMaxHeight = 0;
-            
-            items.forEach(item => {
-                const height = item.offsetHeight;
-                if (height > galleryMaxHeight) {
-                    galleryMaxHeight = height;
-                }
-            });
-            
-            // Apply height to items in this gallery
-            if (galleryMaxHeight > 0) {
-                items.forEach(item => {
-                    item.style.height = galleryMaxHeight + 'px';
-                });
-            }
-        });
-    }
+    // Gallery items are sized by CSS grid so photos match their text card
 }
 
 // Initialize Gallery Animations - FIXED
