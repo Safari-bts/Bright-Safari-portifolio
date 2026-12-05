@@ -52,8 +52,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize lazy loading for images
     initLazyLoading();
     
-    // Add WhatsApp button
-    addWhatsAppButton();
     
     // Add copy email functionality
     initCopyEmail();
@@ -72,11 +70,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize scroll progress
     initScrollProgress();
 
-    // Initialize cursor glow (desktop only)
-    if (!isMobile()) {
-        initCursorGlow();
-    }
-
     // Initialize active nav tracking
     initActiveNav();
 
@@ -91,6 +84,9 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Initialize gallery animations - IMPORTANT!
     initGalleryAnimations();
+
+    // Featured project screenshot gallery
+    initProjectGalleries();
     
     // Load gallery images
     loadGalleryImages();
@@ -1717,10 +1713,10 @@ themeStyles.textContent = `
         padding: 10px 20px;
         border-radius: 20px;
         z-index: 10000;
-        animation: fadeInUp 0.3s ease, fadeOut 0.3s ease 2s forwards;
+        animation: toastIn 0.3s ease, fadeOut 0.3s ease 2s forwards;
     }
     
-    @keyframes fadeInUp {
+    @keyframes toastIn {
         from {
             opacity: 0;
             transform: translate(-50%, 20px);
@@ -1937,3 +1933,47 @@ window.toggleTheme = toggleTheme;
 window.toggleMobileMenu = toggleMobileMenu;
 window.closeMobileMenu = closeMobileMenu;
 window.showAIAssistant = showAIAssistant;
+
+
+// Featured project screenshot gallery.
+// Reads a comma-separated list of image paths from data-screenshots on
+// .project-featured, shows the first as the main image and the rest as
+// clickable thumbnails. With no screenshots listed, the placeholder stays.
+function initProjectGalleries() {
+    document.querySelectorAll('.project-featured[data-screenshots]').forEach(card => {
+        const shots = card.dataset.screenshots.split(',').map(s => s.trim()).filter(Boolean);
+        if (!shots.length) return;
+
+        const mainImg = card.querySelector('.pm-main-img');
+        const placeholder = card.querySelector('.pm-placeholder');
+        const thumbs = card.querySelector('.pm-thumbs');
+        const title = card.querySelector('.project-title')?.textContent.trim() || 'Project';
+
+        const show = (index) => {
+            mainImg.src = shots[index];
+            mainImg.alt = `${title} screenshot ${index + 1} of ${shots.length}`;
+            thumbs.querySelectorAll('button').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+                btn.setAttribute('aria-selected', String(i === index));
+            });
+        };
+
+        mainImg.hidden = false;
+        if (placeholder) placeholder.remove();
+
+        if (shots.length > 1) {
+            shots.forEach((src, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.setAttribute('role', 'tab');
+                btn.setAttribute('aria-label', `Show screenshot ${i + 1}`);
+                btn.innerHTML = `<img src="${src}" alt="" loading="lazy">`;
+                btn.addEventListener('click', () => show(i));
+                thumbs.appendChild(btn);
+            });
+        } else {
+            thumbs.remove();
+        }
+        show(0);
+    });
+}
