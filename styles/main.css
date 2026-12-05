@@ -4122,3 +4122,109 @@ html:not([data-theme="dark"]) .project-content {
 .pm-placeholder span {
     color: #cbd5e1;
 }
+
+/* About portrait: full-length photo, keep the face in frame when cropped */
+.boeing-img.about-portrait {
+    object-position: center 20%;
+}
+
+@media (max-width: 768px) {
+    .boeing-card .boeing-image {
+        min-height: 460px;
+    }
+}
+
+/* ==========================================================================
+   Skills: grouped skill chips (mirrors LinkedIn skills)
+   ========================================================================== */
+.skills-groups {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .skills-groups {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.skill-group {
+    background: var(--card-bg, #1e293b);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 1.5rem;
+}
+
+.skill-group-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.15rem;
+    margin-bottom: 1.25rem;
+    color: var(--text-color);
+}
+
+.skill-group-title i {
+    color: var(--neon-blue);
+}
+
+.skill-chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.skill-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    background: rgba(0, 212, 255, 0.08);
+    border: 1px solid rgba(0, 212, 255, 0.25);
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.skill-chip i {
+    color: var(--neon-blue);
+    width: 1em;
+    text-align: center;
+}
+
+.skill-chip:hover {
+    background: rgba(0, 212, 255, 0.15);
+    border-color: var(--neon-blue);
+}
+
+.skills-cert {
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+.skills-cert i {
+    color: var(--neon-blue);
+}
+
+html:not([data-theme="dark"]) .skill-group {
+    box-shadow: var(--shadow);
+}
+
+html:not([data-theme="dark"]) .skill-chip i,
+html:not([data-theme="dark"]) .skill-group-title i,
+html:not([data-theme="dark"]) .skills-cert i {
+    color: var(--accent-text);
+}
+
+html:not([data-theme="dark"]) .skills-cert span {
+    color: var(--body-text-light);
+}
