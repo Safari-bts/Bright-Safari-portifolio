@@ -1922,3 +1922,61 @@ function initProjectGalleries() {
         show(0);
     });
 }
+
+// ===== CV viewer: view-only, watermarked image, light copy deterrents =====
+// Note: no website can block OS screenshots or screen recording; the watermark is the real protection.
+(function initCvViewer() {
+    const setup = () => {
+        const openBtn = document.getElementById('openCv');
+        const modal = document.getElementById('cvModal');
+        const sheet = document.getElementById('cvSheet');
+        if (!openBtn || !modal || !sheet) return;
+        const IMG = 'assets/images/cv-view.jpg';
+        let lastFocus = null;
+
+        const obscure = (on) => modal.classList.toggle('is-obscured', on);
+        const open = () => {
+            if (!sheet.style.backgroundImage) sheet.style.backgroundImage = `url("${IMG}")`;
+            lastFocus = document.activeElement;
+            modal.hidden = false;
+            document.body.classList.add('cv-open');
+            obscure(!document.hasFocus());
+            modal.querySelector('.cv-modal-close').focus();
+            if (typeof gtag !== 'undefined') gtag('event', 'cv_view');
+        };
+        const close = () => {
+            modal.hidden = true;
+            document.body.classList.remove('cv-open');
+            obscure(false);
+            if (lastFocus) lastFocus.focus();
+        };
+
+        openBtn.addEventListener('click', open);
+        modal.querySelectorAll('[data-cv-close]').forEach(el => el.addEventListener('click', close));
+        modal.addEventListener('contextmenu', e => e.preventDefault());
+        modal.addEventListener('dragstart', e => e.preventDefault());
+
+        document.addEventListener('keydown', e => {
+            if (modal.hidden) return;
+            const k = e.key.toLowerCase();
+            if (k === 'escape') { close(); return; }
+            if ((e.ctrlKey || e.metaKey) && (k === 's' || k === 'p' || k === 'c')) e.preventDefault();
+            if (k === 'printscreen' || (e.metaKey && e.shiftKey)) obscure(true);
+        });
+        document.addEventListener('keyup', e => {
+            if (!modal.hidden && e.key === 'PrintScreen') {
+                obscure(true);
+                if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('').catch(() => {});
+            }
+        });
+        // Blur the CV whenever the page is not in front (switching apps, screenshot tools that take focus)
+        window.addEventListener('blur', () => { if (!modal.hidden) obscure(true); });
+        window.addEventListener('focus', () => obscure(false));
+        document.addEventListener('visibilitychange', () => { if (!modal.hidden) obscure(document.hidden); });
+        window.addEventListener('beforeprint', () => obscure(true));
+        // Un-blur only when the visitor interacts with the page again
+        modal.addEventListener('pointerdown', () => { if (document.hasFocus()) obscure(false); });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
+    else setup();
+})();

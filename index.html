@@ -151,9 +151,9 @@
                         <a href="#contact" class="btn btn-secondary ripple-btn">
                             <i class="fas fa-envelope"></i> Contact Me
                         </a>
-                        <a href="assets/Bright-Safari-CV.pdf" class="btn btn-secondary btn-cv ripple-btn" download="Bright-Safari-CV.pdf">
-                            <i class="fas fa-file-arrow-down"></i> Download CV
-                        </a>
+                        <button type="button" class="btn btn-secondary btn-cv ripple-btn" id="openCv" aria-haspopup="dialog">
+                            <i class="fas fa-file-lines"></i> View CV
+                        </button>
                     </div>
                     <div class="hero-social animate-fade-in-up" style="animation-delay: 1s">
                         <a href="https://github.com/Safari-bts" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
@@ -485,7 +485,6 @@
                         <h3 class="cert-title">AI Foundations</h3>
                         <p class="cert-issuer">OpenAI</p>
                         <p class="cert-meta">Issued Nov 2026</p>
-                        <p class="cert-id">ID 200355496</p>
                         <a class="cert-link" href="https://oaiacademy.credential.net/c0a38171-08c5-4f85-8bb9-73f5abdb93b8" target="_blank" rel="noopener noreferrer">
                             Show credential <i class="fas fa-arrow-up-right-from-square"></i>
                         </a>
@@ -507,7 +506,6 @@
                         <h3 class="cert-title">ICDL Profile Certificate</h3>
                         <p class="cert-issuer">ICDL Africa</p>
                         <p class="cert-meta">Issued Jan 2025</p>
-                        <p class="cert-id">ID TZ10000357</p>
                         <p class="cert-skills">10 modules incl. AI, Cybersecurity, Robotics &amp; Digital Marketing</p>
                     </div>
                 </article>
@@ -633,5 +631,21 @@
     </button>
 
     <script src="scripts/main.js"></script>
+
+    <!-- CV viewer (view-only, watermarked image; no downloadable file) -->
+    <div class="cv-modal" id="cvModal" role="dialog" aria-modal="true" aria-label="Bright Safari CV" hidden>
+        <div class="cv-modal-backdrop" data-cv-close></div>
+        <div class="cv-modal-panel">
+            <div class="cv-modal-bar">
+                <span><i class="fas fa-eye"></i> CV · view only</span>
+                <button type="button" class="cv-modal-close" data-cv-close aria-label="Close CV"><i class="fas fa-xmark"></i></button>
+            </div>
+            <div class="cv-modal-body">
+                <div class="cv-sheet" id="cvSheet" role="img" aria-label="Bright Safari's CV"></div>
+                <div class="cv-shield" aria-hidden="true"></div>
+            </div>
+            <p class="cv-modal-note">Need a copy? <a href="#contact" data-cv-close>Contact me</a> and I'll send it.</p>
+        </div>
+    </div>
 </body>
 </html>
