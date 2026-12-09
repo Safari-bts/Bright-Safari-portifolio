@@ -4808,3 +4808,19 @@ html:not([data-theme="dark"]) .cert-link {
 .cv-modal-note a { color: #38bdf8; }
 body.cv-open { overflow: hidden; }
 @media print { .cv-modal, .cv-sheet { display: none !important; } }
+
+/* ===== Hero uses the suit portrait: keep face and shoulders in the circle ===== */
+.hero .profile-picture { object-position: 50% 12%; }
+
+/* ===== About: single card, story + side panel (no photo) ===== */
+.about .about-content { display: block; }
+.about .about-card { max-width: 1000px; margin: 0 auto; display: grid; gap: 1.5rem; padding: 1.75rem; }
+.about .about-side .ai-highlight-box { margin-bottom: 1.25rem; }
+.about .about-side .tech-passions { margin-top: 0; }
+.about .about-story p { font-size: 1.05rem; line-height: 1.75; }
+.about .about-story p:last-child { margin-bottom: 0; }
+@media (min-width: 900px) {
+    .about .about-card { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2.5rem; padding: 2.25rem 2.5rem; align-items: center; }
+    .about .about-story { grid-column: 1; grid-row: 1; }
+    .about .about-side { grid-column: 2; grid-row: 1; }
+}
