@@ -2032,6 +2032,13 @@ document.querySelectorAll('.pm-demo').forEach(function initPmDemo(demo) {
         time.textContent = fmt(video.currentTime);
     });
 
+    // Hovering with a mouse starts the demo straight away (no click needed).
+    demo.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        userPaused = false;
+        if (video.paused) play();
+    });
+
     video.addEventListener('click', userToggle);
     bigPlay.addEventListener('click', userToggle);
     toggle.addEventListener('click', userToggle);
