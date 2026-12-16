@@ -1982,11 +1982,9 @@ function initProjectGalleries() {
 })();
 
 
-// Property Manager demo video: autoplays (muted) when scrolled into view,
+// Project demo videos: each autoplays (muted) when scrolled into view,
 // pauses when out of view, with custom play/pause, scrub and full-screen controls.
-(function initPmDemo() {
-    const demo = document.getElementById('pmDemo');
-    if (!demo) return;
+document.querySelectorAll('.pm-demo').forEach(function initPmDemo(demo) {
     const video = demo.querySelector('video');
     const frame = demo.closest('.pm-demo-frame');
     const toggle = demo.querySelector('.pm-demo-toggle');
@@ -2014,7 +2012,7 @@ function initProjectGalleries() {
         toggle.setAttribute('aria-label', playing ? 'Pause demo' : 'Play demo');
         if (playing && !tracked && typeof gtag === 'function') {
             tracked = true;
-            gtag('event', 'pm_demo_play');
+            gtag('event', 'demo_play', { demo: demo.dataset.demoName || 'demo' });
         }
     };
 
@@ -2077,4 +2075,4 @@ function initProjectGalleries() {
     });
 
     setState();
-})();
+});

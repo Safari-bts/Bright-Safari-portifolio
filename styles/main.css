@@ -4601,7 +4601,7 @@ html:not([data-theme="dark"]) .skills-cert span {
     border-radius: 0;
 }
 
-/* Church app: framed screenshot inside the card */
+/* Framed screenshot inside a project card */
 .projects .project-image.browser-frame {
     display: flex;
     flex-direction: column;
@@ -4826,22 +4826,22 @@ body.cv-open { overflow: hidden; }
 }
 
 /* ===== Property Manager demo video ===== */
-.projects .project-featured .pm-demo-frame {
+.projects .pm-demo-frame {
     position: relative;
     isolation: isolate;
     overflow: visible;
 }
 
-.projects .project-featured .pm-demo-frame .browser-bar {
+.projects .pm-demo-frame .browser-bar {
     border-radius: 12px 12px 0 0;
 }
 
-.projects .project-featured .pm-demo-frame .pm-demo {
+.projects .pm-demo-frame .pm-demo {
     border-radius: 0 0 12px 12px;
 }
 
 /* Animated glow ring around the frame while the demo plays */
-.projects .project-featured .pm-demo-frame::before {
+.projects .pm-demo-frame::before {
     content: "";
     position: absolute;
     inset: -2px;
@@ -4853,7 +4853,7 @@ body.cv-open { overflow: hidden; }
     animation: pmSpin 6s linear infinite;
 }
 
-.projects .project-featured .pm-demo-frame.is-playing::before {
+.projects .pm-demo-frame.is-playing::before {
     opacity: 0.75;
 }
 
@@ -5031,6 +5031,23 @@ body.cv-open { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .projects .project-featured .pm-demo-frame::before,
+    .projects .pm-demo-frame::before,
     .is-playing .pm-demo-dot { animation: none; }
+}
+
+/* Church card: demo video full width on top, text below */
+.projects .project-card.project-has-demo {
+    flex-direction: column;
+}
+
+.projects .project-has-demo .pm-demo-frame {
+    margin: 1.25rem 1.25rem 0;
+}
+
+.projects .project-has-demo .project-body {
+    padding: 1.5rem 1.75rem 1.75rem;
+}
+
+.projects .project-has-demo .project-description {
+    max-width: 70ch;
 }

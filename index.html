@@ -273,7 +273,7 @@
                                 <span class="browser-url"><i class="fas fa-lock"></i> propertymanager.co.tz</span>
                                 <span class="pm-demo-badge"><span class="pm-demo-dot"></span> Live demo</span>
                             </div>
-                            <div class="pm-main pm-demo" id="pmDemo">
+                            <div class="pm-main pm-demo" id="pmDemo" data-demo-name="property_manager">
                                 <video class="pm-demo-video" muted loop playsinline preload="none"
                                        poster="assets/images/property-manager/demo-poster.jpg"
                                        aria-label="Property Manager demo: a walkthrough of the app">
@@ -321,13 +321,36 @@
                 </article>
 
                 <!-- Church Attendance App -->
-                <article class="project-card animate-slide-in-up" style="animation-delay: 0.2s">
-                    <div class="project-image browser-frame">
+                <article class="project-card project-has-demo animate-slide-in-up" style="animation-delay: 0.2s">
+                    <div class="browser-frame pm-demo-frame">
                         <div class="browser-bar" aria-hidden="true">
                             <span class="browser-dots"><i></i><i></i><i></i></span>
                             <span class="browser-url"><i class="fas fa-lock"></i> church-attendance-app-nci3.onrender.com</span>
+                            <span class="pm-demo-badge"><span class="pm-demo-dot"></span> Live demo</span>
                         </div>
-                        <img src="assets/images/Church app.jpg" alt="Church Attendance App login screen" loading="lazy">
+                        <div class="pm-main pm-demo" data-demo-name="church">
+                            <video class="pm-demo-video" muted loop playsinline preload="none"
+                                   poster="assets/images/church-demo-poster.jpg"
+                                   aria-label="Church Attendance App demo: a walkthrough of the app">
+                                <source src="assets/videos/church-attendance-demo.mp4" type="video/mp4">
+                            </video>
+                            <button type="button" class="pm-demo-bigplay" aria-label="Play demo">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <div class="pm-demo-controls">
+                                <button type="button" class="pm-demo-btn pm-demo-toggle" aria-label="Pause demo">
+                                    <i class="fas fa-pause"></i>
+                                </button>
+                                <div class="pm-demo-progress" role="slider" tabindex="0" aria-label="Demo progress"
+                                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                                    <span class="pm-demo-progress-fill"></span>
+                                </div>
+                                <span class="pm-demo-time">0:00</span>
+                                <button type="button" class="pm-demo-btn pm-demo-full" aria-label="Watch full screen">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                     <div class="project-body">
                         <h3 class="project-title">Church Attendance App</h3>
