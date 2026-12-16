@@ -621,7 +621,6 @@ function startTypingAnimation() {
     const texts = [
         'AI-Powered Tools',
         'Full-Stack Web Apps',
-        'M-Pesa Payment Systems',
         'Apps in English & Swahili',
         'Live Streaming Setups'
     ];
