@@ -1980,3 +1980,101 @@ function initProjectGalleries() {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
     else setup();
 })();
+
+
+// Property Manager demo video: autoplays (muted) when scrolled into view,
+// pauses when out of view, with custom play/pause, scrub and full-screen controls.
+(function initPmDemo() {
+    const demo = document.getElementById('pmDemo');
+    if (!demo) return;
+    const video = demo.querySelector('video');
+    const frame = demo.closest('.pm-demo-frame');
+    const toggle = demo.querySelector('.pm-demo-toggle');
+    const bigPlay = demo.querySelector('.pm-demo-bigplay');
+    const progress = demo.querySelector('.pm-demo-progress');
+    const fill = demo.querySelector('.pm-demo-progress-fill');
+    const time = demo.querySelector('.pm-demo-time');
+    const full = demo.querySelector('.pm-demo-full');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let userPaused = reduceMotion;
+    let tracked = false;
+
+    const fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+
+    const play = () => {
+        if (video.preload === 'none') video.preload = 'auto';
+        const p = video.play();
+        if (p && p.catch) p.catch(() => {});
+    };
+
+    const setState = () => {
+        const playing = !video.paused;
+        frame.classList.toggle('is-playing', playing);
+        toggle.innerHTML = `<i class="fas fa-${playing ? 'pause' : 'play'}"></i>`;
+        toggle.setAttribute('aria-label', playing ? 'Pause demo' : 'Play demo');
+        if (playing && !tracked && typeof gtag === 'function') {
+            tracked = true;
+            gtag('event', 'pm_demo_play');
+        }
+    };
+
+    const userToggle = () => {
+        if (video.paused) { userPaused = false; play(); }
+        else { userPaused = true; video.pause(); }
+    };
+
+    video.addEventListener('play', setState);
+    video.addEventListener('pause', setState);
+    video.addEventListener('timeupdate', () => {
+        if (!video.duration) return;
+        const pct = (video.currentTime / video.duration) * 100;
+        fill.style.width = `${pct}%`;
+        demo.style.setProperty('--pm-progress', `${pct}%`);
+        progress.setAttribute('aria-valuenow', String(Math.round(pct)));
+        time.textContent = fmt(video.currentTime);
+    });
+
+    video.addEventListener('click', userToggle);
+    bigPlay.addEventListener('click', userToggle);
+    toggle.addEventListener('click', userToggle);
+
+    const seek = (clientX) => {
+        if (!video.duration) return;
+        const r = progress.getBoundingClientRect();
+        video.currentTime = Math.min(Math.max((clientX - r.left) / r.width, 0), 1) * video.duration;
+    };
+    progress.addEventListener('click', (e) => { e.stopPropagation(); seek(e.clientX); });
+    progress.addEventListener('keydown', (e) => {
+        if (!video.duration) return;
+        if (e.key === 'ArrowRight') video.currentTime = Math.min(video.currentTime + 5, video.duration);
+        else if (e.key === 'ArrowLeft') video.currentTime = Math.max(video.currentTime - 5, 0);
+        else if (e.key === ' ' || e.key === 'Enter') userToggle();
+        else return;
+        e.preventDefault();
+    });
+
+    full.addEventListener('click', () => {
+        userPaused = false;
+        play();
+        if (video.requestFullscreen) video.requestFullscreen().catch(() => {});
+        else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    });
+
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+                    if (!userPaused) play();
+                } else if (!video.paused && !document.fullscreenElement) {
+                    video.pause();
+                }
+            });
+        }, { threshold: [0, 0.5] }).observe(demo);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden && !video.paused) video.pause();
+    });
+
+    setState();
+})();
